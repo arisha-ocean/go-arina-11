@@ -35,27 +35,11 @@ jobs:
       - name: Checkout code
         uses: actions/checkout@v4
 
-      - name: Install Yandex Cloud CLI
-        run: |
-          curl -sSL https://storage.yandexcloud.net/yandexcloud-yc/install.sh | bash
-          echo "$HOME/yandex-cloud/bin" >> "$GITHUB_PATH"
-
-      - name: Configure Yandex Cloud
-        env:
-          YC_SA_JSON_CREDENTIALS: ${{ secrets.YC_SA_JSON_CREDENTIALS }}
-        run: |
-          echo "$YC_SA_JSON_CREDENTIALS" > key.json
-          chmod 600 key.json
-          yc config profile create github-actions
-          yc config set service-account-key key.json
-
       - name: Get IAM token
         id: iam
-        run: |
-          IAM_TOKEN=$(yc iam create-token)
-          echo "::add-mask::$IAM_TOKEN"
-          echo "token=$IAM_TOKEN" >> "$GITHUB_OUTPUT"
-          rm -f key.json
+        uses: yc-actions/yc-iam-token@v1
+        with:
+          yc-sa-json-credentials: ${{ secrets.YC_SA_JSON_CREDENTIALS }}
 
       - name: Login to Yandex Cloud Registry
         run: |
