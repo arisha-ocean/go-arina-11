@@ -62,7 +62,7 @@ jobs:
           echo "${{ steps.iam.outputs.token }}" | docker login \
             --username iam \
             --password-stdin \
-            registry.yandexcloud.net
+            registry.yandexcloud.kz
 
       - name: Build and push Docker image
         env:
@@ -70,5 +70,5 @@ jobs:
         run: |
           IMAGE_TAG=${GITHUB_REF#refs/tags/}
           IMAGE_NAME=go-arina-11
-          docker build -t registry.yandexcloud.net/$REGISTRY_ID/$IMAGE_NAME:$IMAGE_TAG .
-          docker push registry.yandexcloud.net/$REGISTRY_ID/$IMAGE_NAME:$IMAGE_TAG
+          docker build -t registry.yandexcloud.kz/$REGISTRY_ID/$IMAGE_NAME:$IMAGE_TAG .
+          docker push registry.yandexcloud.kz/$REGISTRY_ID/$IMAGE_NAME:$IMAGE_TAG
